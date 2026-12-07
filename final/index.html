@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter your phone number</title>
+    <link rel="stylesheet" href="https://use.typekit.net/six4qob.css">
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1 class="page-title">Enter your phone number to continue:</h1>
+
+        <form class="phone-panel" action="#" method="post">
+            <fieldset>
+                <legend class="phone-instructions">
+                    Hold your mouse button down in the input boxes for an amount of seconds
+                    corresponding to the number you wish to input.
+                </legend>
+
+                <div class="phone-fields">
+                    <!-- Area code -->
+                    <div class="digit-group">
+                        <input class="digit" type="text" name="digit-1" readonly inputmode="none" maxlength="1" aria-label="Digit 1">
+                        <input class="digit" type="text" name="digit-2" readonly inputmode="none" maxlength="1" aria-label="Digit 2">
+                        <input class="digit" type="text" name="digit-3" readonly inputmode="none" maxlength="1" aria-label="Digit 3">
+                    </div>
+
+                    <span class="separator" aria-hidden="true">-</span>
+
+                    <!-- Prefix -->
+                    <div class="digit-group">
+                        <input class="digit" type="text" name="digit-4" readonly inputmode="none" maxlength="1" aria-label="Digit 4">
+                        <input class="digit" type="text" name="digit-5" readonly inputmode="none" maxlength="1" aria-label="Digit 5">
+                        <input class="digit" type="text" name="digit-6" readonly inputmode="none" maxlength="1" aria-label="Digit 6">
+                    </div>
+
+                    <span class="separator" aria-hidden="true">-</span>
+
+                    <!-- Line number -->
+                    <div class="digit-group">
+                        <input class="digit" type="text" name="digit-7" readonly inputmode="none" maxlength="1" aria-label="Digit 7">
+                        <input class="digit" type="text" name="digit-8" readonly inputmode="none" maxlength="1" aria-label="Digit 8">
+                        <input class="digit" type="text" name="digit-9" readonly inputmode="none" maxlength="1" aria-label="Digit 9">
+                        <input class="digit" type="text" name="digit-10" readonly inputmode="none" maxlength="1" aria-label="Digit 10">
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="button submit-button">Submit</button>
+        </form>
+    </main>
+</body>
+</html>
