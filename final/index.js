@@ -1,3 +1,4 @@
+//vars
 const form = document.querySelector('.phone-panel');
 const digits = document.querySelectorAll('.digit');
 const canvas = document.createElement('canvas');
@@ -15,7 +16,43 @@ const ctx = canvas.getContext('2d');
 const obsize = 100;
 const obspeed = 200;
 const obcolor = '#A0C1D1';
-const shape_list = ['circle', 'square', 'triangle'];
+const shapeList = ['circle', 'square', 'triangle'];
+const shapeSelect = shapeList[Math.floor(Math.random() * shapeList.length)];
+
+//shape functions
+function drawCircle(x, y, obsize) {
+    ctx.beginPath();
+    ctx.arc(x, y, obsize / 2, 0, Math.PI * 2);
+    ctx.fillStyle = obcolor;
+    ctx.fill();
+}
+
+function drawSquare(x, y, obsize) {
+    ctx.beginPath();
+    ctx.rect(x - obsize / 2, y - obsize / 2, obsize, obsize);
+    ctx.fillStyle = obcolor;
+    ctx.fill();
+}
+
+function drawTriangle(x, y, obsize) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - obsize / 2);
+    ctx.lineTo(x - obsize / 2, y + obsize / 2);
+    ctx.lineTo(x + obsize / 2, y + obsize / 2);
+    ctx.closePath();
+    ctx.fillStyle = obcolor;
+    ctx.fill();
+}
+
+function drawShape() {
+    if (shapeSelect === 'circle') {
+        drawCircle(Math.random() * canvas.width, Math.random() * canvas.height, obsize/2);
+    } else if (shapeSelect === 'square') {
+        drawSquare(Math.random() * canvas.width, Math.random() * canvas.height, obsize/2);
+    } else if (shapeSelect === 'triangle') {
+        drawTriangle(Math.random() * canvas.width, Math.random() * canvas.height, obsize/2);
+    }
+}
 
 //box digit changer thing
 digits.forEach((box) => {
