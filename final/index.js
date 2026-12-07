@@ -1,5 +1,21 @@
 const form = document.querySelector('.phone-panel');
 const digits = document.querySelectorAll('.digit');
+const canvas = document.createElement('canvas');
+Object.assign(canvas, {
+    width: window.innerWidth,
+    height: window.innerHeight,
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    zIndex: 2,
+});
+document.body.appendChild(canvas);
+
+const ctx = canvas.getContext('2d');
+const obsize = 100;
+const obspeed = 200;
+const obcolor = '#A0C1D1';
+const shape_list = ['circle', 'square', 'triangle'];
 
 //box digit changer thing
 digits.forEach((box) => {
