@@ -92,6 +92,15 @@ let startTime = null;
 let pointerX = null;
 let pointerY = null;
 
+function boxSelector() {
+    digits.forEach((box) => box.classList.remove('next'));
+    const nextBox = digits.find((box) => box.value === '');
+    if (nextBox) nextBox.classList.add('next');
+}
+digits.forEach((box) => {
+    box.addEventListener('mousedown', (event) => event.preventDefault());
+});
+
 window.addEventListener('pointermove', (event) => {
     pointerX = event.clientX;
     pointerY = event.clientY;
@@ -104,6 +113,7 @@ window.addEventListener('pointerdown', (event) => {
     startTime = performance.now();
 });
 
+boxSelector();
 window.addEventListener('pointerup', (event) => {
     if (startTime === null) return;
     const seconds = (performance.now() - startTime) / 1000;
@@ -114,6 +124,7 @@ window.addEventListener('pointerup', (event) => {
     if (!nextBox) return;
     nextBox.value = Math.min(Math.round(seconds), 9);
     shapeChange();
+    boxSelector();
 });
 
 //shape move
