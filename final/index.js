@@ -1,10 +1,12 @@
 //vars
 const form = document.querySelector('.phone-panel');
-const digits = document.querySelectorAll('.digit');
+const digits = Array.from(document.querySelectorAll('.digit'));
 const canvas = document.createElement('canvas');
-Object.assign(canvas, {
-    width: window.innerWidth,
-    height: window.innerHeight,
+let canvaswidth = window.innerWidth;
+let canvasheight = window.innerHeight;
+canvas.width = canvaswidth;
+canvas.height = canvasheight;
+Object.assign(canvas.style, {
     position: 'fixed',
     top: 0,
     left: 0,
@@ -46,17 +48,17 @@ function drawTriangle(x, y, obsize) {
 
 function drawShape() {
     if (shapeSelect === 'circle') {
-        drawCircle(Math.random() * canvas.width, Math.random() * canvas.height, obsize/2);
+        drawCircle(x, y, obsize / 2);
     } else if (shapeSelect === 'square') {
-        drawSquare(Math.random() * canvas.width, Math.random() * canvas.height, obsize/2);
+        drawSquare(x, y, obsize / 2);
     } else if (shapeSelect === 'triangle') {
-        drawTriangle(Math.random() * canvas.width, Math.random() * canvas.height, obsize/2);
+        drawTriangle(x, y, obsize / 2);
     }
 }
 
 //movement
-let x = obsize / 2 + Math.random() * (canvas.width - obsize);
-let y = obsize / 2 + Math.random() * (canvas.height - obsize);
+let x = obsize / 2 + Math.random() * (canvaswidth - obsize);
+let y = obsize / 2 + Math.random() * (canvasheight - obsize);
 let angle = Math.random() * 2 * Math.PI;
 let xspeed = Math.cos(angle) * obspeed;
 let yspeed = Math.sin(angle) * obspeed;
@@ -85,23 +87,23 @@ let startTime = null;
 let pointerX = null;
 let pointerY = null;
 
-box.addEventListener('pointermove', (event) => {
+window.addEventListener('pointermove', (event) => {
     pointerX = event.clientX;
     pointerY = event.clientY;
 });
 
-box.addEventListener('pointerdown', (event) => {
+window.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
-    if (!isInsideShape(pointerX, pointerY)) return;
+    if (!mouseinShape(pointerX, pointerY)) return;
     event.preventDefault();
     startTime = performance.now();
 });
 
-box.addEventListener('pointerup', (event) => {
+window.addEventListener('pointerup', (event) => {
     if (startTime === null) return;
     const seconds = (performance.now() - startTime) / 1000;
     startTime = null;
-    if (!isInsideShape(pointerX, pointerY)) return;
+    if (!mouseinShape(pointerX, pointerY)) return;
 
     const nextBox = digits.find((box) => box.value === '');
     if (!nextBox) return;
@@ -111,27 +113,28 @@ box.addEventListener('pointerup', (event) => {
 //shape move
 let lastframe = performance.now();
 function shapeMove(now) {
+    let timechange = (now - lastframe) / 1000;
     lastframe = now;
-    x += xspeed;
-    y += yspeed;
+    x += xspeed * timechange;
+    y += yspeed * timechange;
     if (x < obsize / 2) {
         x = obsize / 2;
         xspeed = -xspeed;
     }
-    if (x > canvas.width - obsize / 2) {
-        x = canvas.width - obsize / 2;
+    if (x > canvaswidth - obsize / 2) {
+        x = canvaswidth - obsize / 2;
         xspeed = -xspeed;
     }
     if (y < obsize / 2) {
         y = obsize / 2;
         yspeed = -yspeed;
     }
-    if (y > canvas.height - obsize / 2) {
-        y = canvas.height - obsize / 2;
+    if (y > canvasheight - obsize / 2) {
+        y = canvasheight - obsize / 2;
         yspeed = -yspeed;
     }
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvaswidth, canvasheight);
     drawShape();
     requestAnimationFrame(shapeMove);
 }
