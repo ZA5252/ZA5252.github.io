@@ -92,7 +92,7 @@ box.addEventListener('pointermove', (event) => {
 
 box.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
-    if (!isInsideShape)
+    if (!isInsideShape(pointerX, pointerY)) return;
     event.preventDefault();
     startTime = performance.now();
 });
@@ -101,9 +101,11 @@ box.addEventListener('pointerup', (event) => {
     if (startTime === null) return;
     const seconds = (performance.now() - startTime) / 1000;
     startTime = null;
-    box.releasePointerCapture(event.pointerId);
+    if (!isInsideShape(pointerX, pointerY)) return;
 
-    box.value = Math.min(Math.round(seconds), 9);
+    const nextBox = digits.find((box) => box.value === '');
+    if (!nextBox) return;
+    nextBox.value = Math.min(Math.round(seconds), 9);
 });
 
 //submit button
