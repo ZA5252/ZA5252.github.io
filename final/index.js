@@ -18,9 +18,12 @@ document.body.appendChild(canvas);
 const ctx = canvas.getContext('2d');
 const obsize = 100;
 const obspeed = 200;
-const obcolor = '#A0C1D1';
 const shapeList = ['circle', 'square', 'triangle'];
 let shapeSelect = shapeList[Math.floor(Math.random() * shapeList.length)];
+
+let obcolor = '#A0C1D1';
+const startcolor = [160, 193, 209];
+const endcolor = [165, 102, 139];
 
 //shape functions
 function drawCircle(x, y, obsize) {
@@ -61,6 +64,15 @@ function shapeChange() {
     shapeSelect = shapeList[Math.floor(Math.random() * shapeList.length)];
 }
 
+function colorFade(heldTime) {
+    let time = Math.min(heldTime / 9, 1);
+    let r = Math.round(startcolor[0] + (endcolor[0] - startcolor[0]) * time);
+    let g = Math.round(startcolor[1] + (endcolor[1] - startcolor[1]) * time);
+    let b = Math.round(startcolor[2] + (endcolor[2] - startcolor[2]) * time);
+    obcolor = `rgb(${r}, ${g}, ${b})`;
+}
+let fadeProgress = 0;
+
 //movement
 let x = obsize / 2 + Math.random() * (canvaswidth - obsize);
 let y = obsize / 2 + Math.random() * (canvasheight - obsize);
@@ -78,11 +90,10 @@ function mouseinShape(pointerX, pointerY) {
             return true;
         }
     } else if (shapeSelect === 'triangle') {
-        let t = (pointerY - (y - obsize / 1.5)) / obsize;
         if (pointerY < y - obsize / 1.5 || pointerY > y + obsize / 1.5) {
             return false;
         }
-        return Math.abs(pointerX - x) <= t * obsize / 1.5;
+        return Math.abs(pointerX - x) <= ((pointerY - (y - obsize / 1.5)) / (obsize / 1.5 * 2)) * obsize / 1.5;
     }
     return false;
 }
@@ -158,6 +169,12 @@ function shapeMove(now) {
     }
 
     ctx.clearRect(0, 0, canvaswidth, canvasheight);
+    
+    let heldSeconds = 0;
+    if (startTime !== null) {
+        heldSeconds = (now - startTime) / 1000;
+    }
+    colorFade(heldSeconds);
     drawShape();
     requestAnimationFrame(shapeMove);
 }
