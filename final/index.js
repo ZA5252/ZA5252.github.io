@@ -39,9 +39,9 @@ function drawSquare(x, y, obsize) {
 
 function drawTriangle(x, y, obsize) {
     ctx.beginPath();
-    ctx.moveTo(x, y - obsize / 2);
-    ctx.lineTo(x - obsize / 2, y + obsize / 2);
-    ctx.lineTo(x + obsize / 2, y + obsize / 2);
+    ctx.moveTo(x, y - obsize / 1.5);
+    ctx.lineTo(x - obsize / 1.5, y + obsize / 1.5);
+    ctx.lineTo(x + obsize / 1.5, y + obsize / 1.5);
     ctx.closePath();
     ctx.fillStyle = obcolor;
     ctx.fill();
@@ -78,11 +78,11 @@ function mouseinShape(pointerX, pointerY) {
             return true;
         }
     } else if (shapeSelect === 'triangle') {
-        let t = (pointerY - (y - obsize / 2)) / obsize;
-        if (pointerY < y - obsize / 2 || pointerY > y + obsize / 2) {
+        let t = (pointerY - (y - obsize / 1.5)) / obsize;
+        if (pointerY < y - obsize / 1.5 || pointerY > y + obsize / 1.5) {
             return false;
         }
-        return Math.abs(pointerX - x) <= t * obsize / 2;
+        return Math.abs(pointerX - x) <= t * obsize / 1.5;
     }
     return false;
 }
