@@ -166,5 +166,10 @@ requestAnimationFrame(shapeMove);
 //submit button
 form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (digits.some((box) => box.value === '')) {
+        alert('All boxes must be filled to submit.');
+        return;
+    }
+    alert('Phone number submitted!');
     window.location.href = 'index.html';
 });
