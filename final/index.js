@@ -19,7 +19,7 @@ const obsize = 100;
 const obspeed = 200;
 const obcolor = '#A0C1D1';
 const shapeList = ['circle', 'square', 'triangle'];
-const shapeSelect = shapeList[Math.floor(Math.random() * shapeList.length)];
+let shapeSelect = shapeList[Math.floor(Math.random() * shapeList.length)];
 
 //shape functions
 function drawCircle(x, y, obsize) {
@@ -48,12 +48,16 @@ function drawTriangle(x, y, obsize) {
 
 function drawShape() {
     if (shapeSelect === 'circle') {
-        drawCircle(x, y, obsize / 2);
+        drawCircle(x, y, obsize);
     } else if (shapeSelect === 'square') {
-        drawSquare(x, y, obsize / 2);
+        drawSquare(x, y, obsize);
     } else if (shapeSelect === 'triangle') {
-        drawTriangle(x, y, obsize / 2);
+        drawTriangle(x, y, obsize);
     }
+}
+
+function shapeChange() {
+    shapeSelect = shapeList[Math.floor(Math.random() * shapeList.length)];
 }
 
 //movement
@@ -108,6 +112,7 @@ window.addEventListener('pointerup', (event) => {
     const nextBox = digits.find((box) => box.value === '');
     if (!nextBox) return;
     nextBox.value = Math.min(Math.round(seconds), 9);
+    shapeChange();
 });
 
 //shape move
