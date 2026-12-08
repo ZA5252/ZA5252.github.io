@@ -54,25 +54,56 @@ function drawShape() {
     }
 }
 
-//box digit changer thing
-digits.forEach((box) => {
-    let startTime = null;
+//movement
+let x = obsize / 2 + Math.random() * (canvas.width - obsize);
+let y = obsize / 2 + Math.random() * (canvas.height - obsize);
+let angle = Math.random() * 2 * Math.PI;
+let xspeed = Math.cos(angle) * obspeed;
+let yspeed = Math.sin(angle) * obspeed;
 
-    box.addEventListener('pointerdown', (event) => {
-        if (event.button !== 0) return;
-        event.preventDefault();
-        box.setPointerCapture(event.pointerId);
-        startTime = performance.now();
-    });
+function mouseinShape(pointerX, pointerY) {
+    if (shapeSelect === 'circle') {
+        if (Math.hypot(pointerX - x, pointerY - y) < obsize / 2) {
+            return true;
+        }
+    } else if (shapeSelect === 'square') {
+        if (pointerX < x + obsize / 2 && pointerX > x - obsize / 2 && pointerY < y + obsize / 2 && pointerY > y - obsize / 2) {
+            return true;
+        }
+    } else if (shapeSelect === 'triangle') {
+        let t = (pointerY - (y - obsize / 2)) / obsize;
+        if (pointerY < y - obsize / 2 || pointerY > y + obsize / 2) {
+            return false;
+        }
+        return Math.abs(pointerX - x) <= t * obsize / 2;
+    }
+    return false;
+}
 
-    box.addEventListener('pointerup', (event) => {
-        if (startTime === null) return;
-        const seconds = (performance.now() - startTime) / 1000;
-        startTime = null;
-        box.releasePointerCapture(event.pointerId);
+//digit changer thing
+let startTime = null;
+let pointerX = null;
+let pointerY = null;
 
-        box.value = Math.min(Math.round(seconds), 9);
-    });
+box.addEventListener('pointermove', (event) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+});
+
+box.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    if (!isInsideShape)
+    event.preventDefault();
+    startTime = performance.now();
+});
+
+box.addEventListener('pointerup', (event) => {
+    if (startTime === null) return;
+    const seconds = (performance.now() - startTime) / 1000;
+    startTime = null;
+    box.releasePointerCapture(event.pointerId);
+
+    box.value = Math.min(Math.round(seconds), 9);
 });
 
 //submit button
