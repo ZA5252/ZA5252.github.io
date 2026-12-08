@@ -11,6 +11,7 @@ Object.assign(canvas.style, {
     top: 0,
     left: 0,
     zIndex: 2,
+    pointerEvents: 'none',
 });
 document.body.appendChild(canvas);
 
@@ -137,6 +138,12 @@ function shapeMove(now) {
     if (y > canvasheight - obsize / 2) {
         y = canvasheight - obsize / 2;
         yspeed = -yspeed;
+    }
+
+    if (startTime !== null) {
+        if (!mouseinShape(pointerX, pointerY)) {
+            startTime = null;
+        }
     }
 
     ctx.clearRect(0, 0, canvaswidth, canvasheight);
