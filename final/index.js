@@ -108,6 +108,35 @@ box.addEventListener('pointerup', (event) => {
     nextBox.value = Math.min(Math.round(seconds), 9);
 });
 
+//shape move
+let lastframe = performance.now();
+function shapeMove(now) {
+    lastframe = now;
+    x += xspeed;
+    y += yspeed;
+    if (x < obsize / 2) {
+        x = obsize / 2;
+        xspeed = -xspeed;
+    }
+    if (x > canvas.width - obsize / 2) {
+        x = canvas.width - obsize / 2;
+        xspeed = -xspeed;
+    }
+    if (y < obsize / 2) {
+        y = obsize / 2;
+        yspeed = -yspeed;
+    }
+    if (y > canvas.height - obsize / 2) {
+        y = canvas.height - obsize / 2;
+        yspeed = -yspeed;
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawShape();
+    requestAnimationFrame(shapeMove);
+}
+requestAnimationFrame(shapeMove);
+
 //submit button
 form.addEventListener('submit', (event) => {
     event.preventDefault();
